@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Gothic A1", system-ui, sans-serif;
+  --font-sans: "Gothic A1", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #0e0e0e;
+    color: #f3f4f6;
+    font-family: var(--font-sans);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Custom sleek dark scrollbar matching the reference */
+.aviator-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.aviator-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.aviator-scroll::-webkit-scrollbar-thumb {
+  background: #2c2d30;
+  border-radius: 9999px;
+}
+
+.aviator-scroll::-webkit-scrollbar-thumb:hover {
+  background: #424449;
+}
+
+.aviator-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2c2d30 transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes toast-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chat-msg-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-slide-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-chat-in {
+  animation: chat-msg-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-pop {
+  animation: modal-pop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast-in,
+  .animate-chat-in,
+  .animate-modal-pop {
+    animation: none !important;
+  }
+}

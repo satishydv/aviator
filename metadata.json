@@ -1,0 +1,6 @@
+{
+  "name": "Aviator",
+  "description": "Real-time crash multiplier game with PixiJS animations, dual betting panels, provably fair verification, and live chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
